@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Tirupati Spice Hotel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-card">
+    <h1>🍽 Tirupati Spice Hotel</h1>
+    <p class="subtitle">Food Ordering System</p>
+
+    <h2>Customer Login / Signup</h2>
+
+    <label for="name"></label><input type="text" id="name" placeholder="Full Name" required>
+    <label for="email"></label><input type="email" id="email" placeholder="Gmail only (example@gmail.com)" required>
+    <label for="phone"></label><input type="text" id="phone" placeholder="Phone Number (10 digits)" required>
+    <label for="room"></label><input type="text" id="room" placeholder="Room No / Address">
+    <label for="hostelName"></label><input type="text" id="hostelName" placeholder="Hostel Name">
+
+    <button type="button" onclick="login()">Continue</button>
+
+    <p id="error" class="error"></p>
+
+    <p class="note">
+      🔒 Only <b>@gmail.com</b> emails are allowed<br>
+      📌 Details saved only once
+    </p>
+  </div>
+</div>
+
+<script>
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const roomInput = document.getElementById("room");
+const hostelNameInput = document.getElementById("hostelName");
+
+function login() {
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const phone = phoneInput.value.trim();
+  const room = roomInput.value.trim();
+  const hostelName = hostelNameInput.value.trim();
+  const error = document.getElementById("error");
+
+  // Proper email validation for Gmail
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+  if (!emailRegex.test(email)) {
+    error.innerText = "❌ Please enter a valid Gmail address (example@gmail.com)";
+    return;
+  }
+
+  if (!name || !phone || !/^[0-9]{10}$/.test(phone)) {
+    error.innerText = "❌ Enter valid Name & 10-digit Phone";
+    return;
+  }
+
+  const user = { name, email, phone, room, hostelName };
+  localStorage.setItem("user", JSON.stringify(user));
+
+  // Show success message before redirecting
+  alert("✅ Login Successful! Welcome to Tirupati Spice Hotel.");
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

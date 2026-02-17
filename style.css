@@ -1,0 +1,446 @@
+/* ===== GLOBAL ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  margin: 0;
+  color: #333;
+}
+
+/* ===== HEADER / BANNER ===== */
+.banner {
+  background: linear-gradient(90deg, #ff5722, #ff8a50);
+  color: white;
+  padding: 18px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.banner h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.banner button {
+  background: white;
+  color: #ff5722;
+  font-weight: bold;
+}
+
+/* ===== LOGIN PAGE ===== */
+.login-box {
+  width: 340px;
+  margin: 120px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.login-box h2 {
+  margin-bottom: 15px;
+  color: #ff5722;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.login-box button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.error {
+  margin-top: 10px;
+  color: red;
+  font-size: 14px;
+}
+
+/* ===== SEARCH ===== */
+.search {
+  width: 95%;
+  margin: 20px auto;
+  padding: 12px;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* ===== SECTIONS ===== */
+.menu,
+.order,
+.previous-orders {
+  background: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.menu h2,
+.order h2,
+.previous-orders h2 {
+  color: #ff5722;
+}
+
+/* ===== MENU ITEMS ===== */
+.menu-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  border-radius: 14px;
+  padding: 15px;
+  text-align: center;
+  background: #fff8f2;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  margin: 8px 0;
+}
+
+.card p {
+  font-weight: bold;
+  color: #444;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #ff5722;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #e64a19;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.cancel {
+  background: #d32f2f;
+}
+
+.cancel:hover {
+  background: #b71c1c;
+}
+
+.qty-btn {
+  background: #555;
+  padding: 4px 8px;
+  margin-left: 5px;
+}
+
+/* ===== ORDER SECTION ===== */
+#order-list p {
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+#total {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* ===== PREVIOUS ORDERS ===== */
+.order-box {
+  background: #fff3e0;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 12px 0;
+  border-left: 6px solid #ff5722;
+}
+
+.status {
+  color: green;
+  font-weight: bold;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .banner h1 {
+    font-size: 18px;
+  }
+
+  .menu,
+  .order,
+  .previous-orders {
+    margin: 10px;
+  }
+
+  .login-box {
+    width: 90%;
+  }
+}
+/* ===== LOGIN PAGE UPDATE ===== */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 360px;
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.login-card h1 {
+  margin: 0;
+  color: #ff5722;
+}
+
+.subtitle {
+  margin-top: 5px;
+  color: #777;
+  font-size: 14px;
+}
+
+.login-card h2 {
+  margin: 20px 0 10px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.note {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #555;
+}
+
+.order-box span {
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: white;
+}
+
+.order-box span.cooking {
+  background: orange;
+}
+
+.order-box span.completed {
+  background: blue;
+}
+
+.order-box span.delivered {
+  background: green;
+}
+
+/* ===== STATUS BUTTONS ===== */
+.status-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: background 0.3s;
+}
+
+.finished-btn {
+  background: #2196F3;
+}
+
+.finished-btn:hover {
+  background: #1976D2;
+}
+
+.delivered-btn {
+  background: #4CAF50;
+}
+
+.delivered-btn:hover {
+  background: #388E3C;
+}
+
+/* ===== HOTEL IMAGE WITH MENU BAR ===== */
+.hotel-image-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  min-height: 300px;
+}
+
+.hotel-image {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+}
+
+.menu-toggle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 87, 34, 0.9);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 45px;
+  height: 45px;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.3s;
+}
+
+.menu-toggle:hover {
+  background: #e64a19;
+}
+
+.slide-menu {
+  position: absolute;
+  top: 0;
+  right: -300px;
+  width: 280px;
+  height: 100%;
+  background: white;
+  box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+  transition: right 0.3s ease-in-out;
+  z-index: 20;
+  border-radius: 0 14px 14px 0;
+  padding: 20px;
+}
+
+.slide-menu.active {
+  right: 0;
+}
+
+.close-menu {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ff5722;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.slide-menu h3 {
+  color: #ff5722;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.slide-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.slide-menu ul li {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.slide-menu ul li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  display: block;
+  transition: color 0.3s;
+}
+
+.slide-menu ul li a:hover {
+  color: #ff5722;
+}
+
+/* Responsive for mobile */
+@media (max-width: 600px) {
+  .hotel-image {
+    height: 200px;
+  }
+  
+  .hotel-image-container {
+    min-height: 200px;
+  }
+  
+  .slide-menu {
+    width: 100%;
+    right: -100%;
+    border-radius: 0;
+  }
+}
+
+/* ===== CUSTOMER INFO ===== */
+.customer-info {
+  background: white;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.customer-info p {
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+.customer-info b {
+  color: #ff5722;
+}
+

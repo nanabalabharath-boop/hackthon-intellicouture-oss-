@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Food Delivery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+  if (!localStorage.getItem("user")) {
+    window.location.href = "login.html";
+  }
+</script>
+
+<header class="banner">
+  <h1>🍽 Tirupati Spice Hotel</h1>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<!-- Customer Details - Single line under hotel image -->
+<div class="customer-info">
+  <p><b>Welcome,</b> <span id="uName"></span> | <b>Email:</b> <span id="uEmail"></span> | <b>Phone:</b> <span id="uPhone"></span> | <b>Room:</b> <span id="uRoom"></span></p>
+</div>
+
+<!-- Hotel Image with Menu Bar -->
+<div class="hotel-image-container">
+  <img src="images/hotel img.jpeg" alt="Tirupati Spice Hotel" class="hotel-image">
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <div class="slide-menu" id="slideMenu">
+    <button class="close-menu" onclick="toggleMenu()">×</button>
+    <h3>Menu</h3>
+    <ul>
+      <li><a href="#" onclick="event.preventDefault(); toggleMenu()">Home</a></li>
+      <li><a href="#menu" onclick="event.preventDefault(); scrollToSection('menu')">Food Menu</a></li>
+      <li><a href="#order" onclick="event.preventDefault(); scrollToSection('order')">Current Order</a></li>
+      <li><a href="#history" onclick="event.preventDefault(); scrollToSection('history')">Previous Orders</a></li>
+      <li><a href="#" onclick="event.preventDefault(); logout(); toggleMenu()">Logout</a></li>
+    </ul>
+  </div>
+
+<section class="menu" id="menu">
+  <h2>Menu</h2>
+  <div id="menu-items" class="menu-items"></div>
+</section>
+
+<section class="order" id="order">
+  <h2>Current Order</h2>
+  <div id="order-list"></div>
+  <p id="total">Total: ₹0</p>
+
+  <h3>Payment Method</h3>
+  <label><input type="radio" name="payment" value="Cash on Delivery" checked> Cash on Delivery</label><br>
+  <label><input type="radio" name="payment" value="Online Payment"> Online Payment</label><br><br>
+
+  <button onclick="placeOrder()">Place Order</button>
+  <button class="cancel" onclick="cancelOrder()">Cancel Order</button>
+</section>
+
+<section class="previous-orders" id="history">
+  <h2>📦 Previous Orders</h2>
+  <div id="order-history"></div>      
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
